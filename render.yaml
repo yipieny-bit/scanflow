@@ -10,7 +10,7 @@ services:
     healthCheckPath: /api/health
     autoDeploy: true
     envVars:
-      - key: PORT
-        value: 8000
+      # PORT n'est pas forcé : Render injecte le sien (10000 par défaut)
+      # et le Dockerfile utilise ${PORT} — le service écoute donc au bon endroit.
       - key: SCANFLOW_STORE
         value: /tmp/scanflow_store
