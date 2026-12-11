@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ScanFlow</string>
+    <string name="setup_title">Serveur ScanFlow</string>
+
+    <string name="offline_title">Scanner un document</string>
+    <string name="offline_sub">Hors-ligne : photos → PDF, sans connexion.</string>
+    <string name="btn_camera">Prendre une photo</string>
+    <string name="btn_gallery">Choisir des images</string>
+    <string name="btn_create_pdf">Créer le PDF</string>
+    <string name="btn_server">Serveur</string>
+    <string name="btn_server_open">App complète</string>
+    <string name="server_longpress">Appui long : changer l\'adresse du serveur</string>
+    <string name="storage_needed">Autorisez le stockage pour enregistrer dans Téléchargements</string>
+    <string name="btn_web">Application complète</string>
+    <string name="empty_pages">Aucune page. Ajoutez une photo pour créer un PDF.</string>
+    <string name="pdf_ready">PDF enregistré dans Téléchargements/ScanFlow</string>
+    <string name="pdf_error">Impossible de créer le PDF</string>
+    <string name="open_pdf">Ouvrir</string>
+    <string name="share_pdf">Partager</string>
+    <string name="offline_hint">Pour PDF→Word, OCR, compression et conversions : ajoutez l\'adresse de votre serveur ScanFlow.</string>
+
+    <string name="setup_intro">Saisissez l\'adresse du serveur ScanFlow (celui qui exécute run.sh) pour débloquer les conversions, l\'OCR et les outils PDF.</string>
+    <string name="setup_hint">https://mon-serveur.exemple.com</string>
+    <string name="setup_test">Tester</string>
+    <string name="setup_save">Enregistrer</string>
+    <string name="setup_invalid">Adresse invalide (http:// ou https:// attendu)</string>
+    <string name="setup_testing">Connexion…</string>
+    <string name="setup_ok">Serveur joignable ✔</string>
+    <string name="setup_fail">Serveur injoignable</string>
+    <string name="setup_clear">Effacer (revenir au mode hors-ligne)</string>
+
+    <string name="web_offline_title">Serveur injoignable</string>
+    <string name="web_offline_text">Vérifiez la connexion puis réessayez, ou changez l\'adresse du serveur.</string>
+    <string name="retry">Réessayer</string>
+    <string name="change_server">Changer d\'adresse</string>
+
+    <!-- Écran Convertir -->
+    <string name="convert_title">Convertir</string>
+    <string name="convert_sub">Tout se passe dans le téléphone, sans serveur.</string>
+    <string name="convert_source">Document source</string>
+    <string name="convert_no_source">Aucun document sélectionné.</string>
+    <string name="convert_pick_pdf">Choisir un PDF</string>
+    <string name="convert_pick_image">Choisir une image</string>
+    <string name="convert_last_scan">Utiliser mon dernier scan</string>
+    <string name="convert_actions">Convertir vers</string>
+    <string name="conv_word">Word (.docx)</string>
+    <string name="conv_txt">Texte (.txt)</string>
+    <string name="conv_md">Markdown</string>
+    <string name="conv_html">HTML</string>
+    <string name="conv_pptx">PowerPoint</string>
+    <string name="conv_images">Pages en images</string>
+    <string name="conv_ocr">Extraire le texte (OCR)</string>
+    <string name="conv_split">Découper en pages PDF</string>
+    <string name="convert_working">Conversion en cours…</string>
+    <string name="convert_ocr_working">Lecture du document…</string>
+    <string name="convert_ocr_running">PDF sans texte : OCR page par page (%1$d pages)…</string>
+    <string name="convert_no_text">Aucun texte détecté dans ce document.</string>
+    <string name="convert_ocr_failed">OCR impossible :</string>
+    <string name="convert_failed">Conversion impossible</string>
+    <string name="convert_done">Fichier créé</string>
+    <string name="convert_done_multi">Fichiers créés</string>
+    <string name="convert_saved">Enregistré dans Téléchargements/ScanFlow</string>
+    <string name="btn_convert">Convertir / extraire le texte</string>
+</resources>

@@ -1,0 +1,16 @@
+# Déploiement Render en un clic : Render lit ce fichier et crée le service tout seul.
+# New → Blueprint → choisir le dépôt → Apply.
+services:
+  - type: web
+    name: scanflow
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: 8000
+      - key: SCANFLOW_STORE
+        value: /tmp/scanflow_store

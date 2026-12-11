@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand">#3B5BFF</color>
+    <color name="brand_dark">#2A44D6</color>
+    <color name="brand_soft">#E0E4FF</color>
+    <color name="surface">#FEF7FF</color>
+    <color name="ink">#1D1B20</color>
+    <color name="ink2">#49454F</color>
+    <color name="line">#E7E0EC</color>
+    <color name="white">#FFFFFF</color>
+    <color name="danger">#BA1A1A</color>
+</resources>

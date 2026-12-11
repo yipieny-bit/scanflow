@@ -1,0 +1,43 @@
+# Compile l'APK Android à chaque mise à jour du code de l'application.
+# L'APK est ensuite téléchargeable depuis l'onglet "Actions" du dépôt GitHub.
+name: APK Android ScanFlow
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'scanflow-android/**'
+      - '.github/workflows/android-apk.yml'
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: scanflow-android
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurer le JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Configurer Gradle 8.7
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.7'
+
+      - name: Compiler l'APK (debug + release)
+        run: gradle assembleDebug assembleRelease --no-daemon --console=plain
+
+      - name: Publier l'APK en artefact
+        uses: actions/upload-artifact@v4
+        with:
+          name: scanflow-android-apk
+          path: |
+            scanflow-android/app/build/outputs/apk/debug/*.apk
+            scanflow-android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="server"
+        android:enabled="true"
+        android:shortcutShortLabel="@string/setup_title"
+        android:shortcutLongLabel="@string/setup_title">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="app.scanflow.mobile"
+            android:targetClass="app.scanflow.mobile.SetupActivity" />
+    </shortcut>
+</shortcuts>

@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ScanFlow — Scanner & convertir</title>
+<meta name="description" content="Application mobile de numérisation : photo vers PDF, conversions PDF/Word/PowerPoint/images/texte, OCR.">
+<link rel="stylesheet" href="/static/styles.css">
+<link rel="manifest" href="/static/manifest.webmanifest">
+<meta name="theme-color" content="#3b5bff">
+<meta name="color-scheme" content="light">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ScanFlow">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="/static/icons/favicon.png" sizes="64x64">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
+</head>
+<body>
+
+<svg class="hidden" aria-hidden="true">
+  <defs>
+    <symbol id="i-scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M4 12h16"/>
+    </symbol>
+    <symbol id="i-convert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 8h13l-3-3M20 16H7l3 3"/>
+    </symbol>
+    <symbol id="i-tools" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14.7 6.3a4 4 0 0 0 5 5L21 21H3l8.7-8.7a4 4 0 0 0 5-5Z" transform="translate(-1 -1) scale(.92)"/>
+    </symbol>
+    <symbol id="i-ocr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9h6M7 13h10M7 17h8"/>
+    </symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 8.5h2.5L8 6h8l1.5 2.5H20a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.4"/>
+    </symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 4v12m0 0 4.5-4.5M12 16l-4.5-4.5"/><path d="M4 18v1.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V18"/>
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/>
+    </symbol>
+    <symbol id="i-rot-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 5 4 9l4 4"/><path d="M4 9h9a6 6 0 1 1 0 12H8"/>
+    </symbol>
+    <symbol id="i-rot-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m16 5 4 4-4 4"/><path d="M20 9h-9a6 6 0 1 0 0 12h5"/>
+    </symbol>
+    <symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m10 6 6 6-6 6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.8 20h18.4L12 4Z"/><path d="M12 10v4M12 17.2v.1"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8.1v.1"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-merge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v5a4 4 0 0 0 4 4h6M7 21v-5a4 4 0 0 1 4-4h6"/><path d="m14 9 3 3-3 3"/></symbol>
+    <symbol id="i-split" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3v5a4 4 0 0 1-4 4H7M17 21v-5a4 4 0 0 0-4-4H7"/><path d="m10 9-3 3 3 3"/></symbol>
+    <symbol id="i-scissors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M8.2 7.8 20 18M8.2 16.2 20 6"/></symbol>
+    <symbol id="i-compress" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></symbol>
+    <symbol id="i-watermark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="m7 16 4-6 3 4 3-3"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></symbol>
+    <symbol id="i-unlock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 7.3-2"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m5 17 4.5-4.5 3.5 3.5 2.5-2.5L19 17"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9l-6-6Z"/><path d="M13 3v6h6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <a class="brand" href="/">
+    <span class="brand-mark"><svg width="21" height="21" style="color:#fff"><use href="#i-scan"/></svg></span>
+    <span>
+      <span class="brand-name">ScanFlow</span>
+      <span class="brand-sub">Numériser · Convertir · OCR</span>
+    </span>
+  </a>
+  <span class="topbar-spacer"></span>
+  <div class="platform-switch" id="platform-switch" role="group" aria-label="Modèle d'interface">
+    <button data-platform="ios" aria-pressed="false">iOS</button>
+    <button data-platform="android" aria-pressed="false">Android</button>
+  </div>
+  <button class="btn btn-primary btn-sm hidden" id="btn-install" aria-label="Installer l'application"><svg><use href="#i-download"/></svg><span>Installer</span></button>
+  <a class="btn btn-sm hidden" id="btn-apk" href="/app-android.apk" download="scanflow-android-2.0.apk" aria-label="Télécharger l'application Android (APK)"><svg><use href="#i-download"/></svg><span>APK</span></a>
+  <span class="pill" id="health-pill"><span class="dot"></span><span id="health-text">Connexion…</span></span>
+</header>
+
+<div class="shell">
+  <nav class="side">
+    <div class="side-title">Espace de travail</div>
+    <button class="nav-btn active" data-tab="scan">
+      <svg><use href="#i-scan"/></svg> Scanner <span class="count" id="nav-scan-count">0</span>
+    </button>
+    <button class="nav-btn" data-tab="convert">
+      <svg><use href="#i-convert"/></svg> Convertir
+    </button>
+    <button class="nav-btn" data-tab="tools">
+      <svg><use href="#i-tools"/></svg> Outils PDF
+    </button>
+    <button class="nav-btn" data-tab="ocr">
+      <svg><use href="#i-ocr"/></svg> OCR / Texte
+    </button>
+    <div class="side-note">
+      <b>Tout reste sur ce serveur</b>
+      Vos fichiers sont traités localement puis supprimés automatiquement au bout de 6 heures.
+    </div>
+  </nav>
+
+  <main class="main">
+
+    <!-- ================= SCANNER ================= -->
+    <section class="tab active" id="tab-scan">
+      <h1 class="page-title">Scanner un document</h1>
+      <p class="page-lead">Prenez vos pages en photo ou importez des images : ScanFlow recadre le document, redresse la page, améliore la lisibilité puis assemble un PDF multipage.</p>
+
+      <div class="card section-gap">
+        <div class="drop" id="scan-drop">
+          <div class="icon"><svg width="22" height="22"><use href="#i-upload"/></svg></div>
+          <strong>Déposez vos photos ici</strong>
+          <span>JPG, PNG, WEBP… plusieurs pages acceptées</span>
+          <input type="file" id="scan-input" accept="image/*" multiple>
+          <input type="file" id="scan-camera-input" accept="image/*" capture="environment" hidden>
+        </div>
+        <div class="action-row">
+          <button class="btn btn-primary" id="btn-camera"><svg><use href="#i-camera"/></svg> Prendre une photo</button>
+          <button class="btn" id="btn-pick-scan"><svg><use href="#i-upload"/></svg> Importer des images</button>
+          <button class="btn btn-ghost" id="btn-clear-pages" disabled><svg><use href="#i-trash"/></svg> Tout effacer</button>
+        </div>
+      </div>
+
+      <div class="card hidden" id="scan-pages-card">
+        <div class="card-head">
+          <div class="grow">
+            <h3>Pages du document <span class="pill" style="margin-left:6px"><span id="pages-count">0</span> page(s)</span></h3>
+            <p>Réorganisez ou faites pivoter les pages avant l'assemblage.</p>
+          </div>
+        </div>
+        <div class="pages" id="pages-grid"></div>
+      </div>
+
+      <div class="card hidden" id="scan-settings">
+        <div class="card-head">
+          <div class="grow">
+            <h3>Réglages du scan</h3>
+            <p>Le rendu des vignettes est approximatif : le traitement final est appliqué par le serveur.</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Filtre de numérisation</label>
+          <div class="chips" id="filter-chips"></div>
+        </div>
+
+        <div class="grid-options section-gap">
+          <div class="field">
+            <label>Format de page</label>
+            <select id="opt-page-size">
+              <option value="a4">A4</option>
+              <option value="a5">A5</option>
+              <option value="letter">Letter (US)</option>
+              <option value="legal">Legal (US)</option>
+              <option value="auto">Adapté à l'image</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Orientation</label>
+            <select id="opt-orientation">
+              <option value="auto">Automatique</option>
+              <option value="portrait">Portrait</option>
+              <option value="paysage">Paysage</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Marge</label>
+            <select id="opt-margin">
+              <option value="0">Aucune</option>
+              <option value="5">5 mm</option>
+              <option value="10">10 mm</option>
+              <option value="15">15 mm</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Qualité d'image <span class="hint" id="quality-label">88 %</span></label>
+            <input type="range" id="opt-quality" min="50" max="98" value="88" step="2">
+          </div>
+        </div>
+
+        <div class="section-gap">
+          <div class="switch-row">
+            <label class="switch"><input type="checkbox" id="opt-crop" checked><span class="track"></span></label>
+            <span class="switch-label">Recadrer automatiquement le document
+              <small>Détecte les bords de la feuille et corrige la perspective.</small></span>
+          </div>
+          <div class="switch-row">
+            <label class="switch"><input type="checkbox" id="opt-deskew" checked><span class="track"></span></label>
+            <span class="switch-label">Redresser la page
+              <small>Corrige les petites rotations (texte de travers).</small></span>
+          </div>
+          <div class="switch-row">
+            <label class="switch"><input type="checkbox" id="opt-ocr"><span class="track"></span></label>
+            <span class="switch-label">Ajouter le texte (OCR)
+              <small>Reconnaissance du texte imprimé pour rendre le PDF copiable et fournir un Word.</small></span>
+          </div>
+        </div>
+
+        <div class="grid-options hidden" id="ocr-options">
+          <div class="field">
+            <label>Livrable OCR</label>
+            <select id="opt-ocr-output">
+              <option value="searchable">PDF interrogeable (image + texte)</option>
+              <option value="docx">Document Word (.docx)</option>
+              <option value="txt">Texte brut (.txt)</option>
+              <option value="both">PDF interrogeable + Word</option>
+            </select>
+            <span class="hint">Le PDF final conserve l'apparence des pages.</span>
+          </div>
+        </div>
+
+        <div class="action-row section-gap">
+          <button class="btn btn-primary btn-lg" id="btn-scan"><svg><use href="#i-scan"/></svg> Créer le PDF</button>
+        </div>
+        <div id="scan-status" class="section-gap"></div>
+        <div class="results section-gap" id="scan-results"></div>
+      </div>
+    </section>
+
+    <!-- ================= CONVERTIR ================= -->
+    <section class="tab" id="tab-convert">
+      <h1 class="page-title">Convertir un document</h1>
+      <p class="page-lead">Choisissez vos fichiers, puis le format de sortie. PDF, Word, PowerPoint, texte, HTML et images sont pris en charge dans les deux sens.</p>
+
+      <div class="card section-gap">
+        <div class="drop" id="convert-drop">
+          <div class="icon"><svg width="22" height="22"><use href="#i-convert"/></svg></div>
+          <strong>Déposez vos fichiers ici</strong>
+          <span>PDF, DOCX, images, TXT, MD, HTML</span>
+          <input type="file" id="convert-input" multiple>
+        </div>
+        <div class="action-row">
+          <button class="btn" id="btn-pick-convert"><svg><use href="#i-plus"/></svg> Choisir des fichiers</button>
+          <button class="btn btn-ghost" id="btn-clear-convert" disabled><svg><use href="#i-trash"/></svg> Vider la liste</button>
+        </div>
+        <div id="convert-list" class="section-gap"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="grow">
+            <h3>Format de sortie</h3>
+            <p>Les conversions impossibles sont ignorées automatiquement.</p>
+          </div>
+        </div>
+        <div class="formats" id="formats-grid"></div>
+        <div class="action-row section-gap">
+          <button class="btn btn-primary btn-lg" id="btn-convert"><svg><use href="#i-convert"/></svg> Convertir</button>
+        </div>
+        <div id="convert-status" class="section-gap"></div>
+        <div class="results section-gap" id="convert-results"></div>
+      </div>
+    </section>
+
+    <!-- ================= OUTILS PDF ================= -->
+    <section class="tab" id="tab-tools">
+      <h1 class="page-title">Outils PDF</h1>
+      <p class="page-lead">Fusionner, découper, extraire, compresser, pivoter, filigraner ou protéger vos PDF — sans quitter l'application.</p>
+
+      <div class="card section-gap">
+        <div class="tools-grid" id="tools-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="drop" id="tools-drop">
+          <div class="icon"><svg width="22" height="22"><use href="#i-file"/></svg></div>
+          <strong>Déposez vos fichiers</strong>
+          <span id="tools-drop-hint">PDF (ou images pour « Images → PDF »)</span>
+          <input type="file" id="tools-input" multiple>
+        </div>
+        <div class="action-row">
+          <button class="btn" id="btn-pick-tools"><svg><use href="#i-plus"/></svg> Choisir des fichiers</button>
+          <button class="btn btn-ghost" id="btn-clear-tools" disabled><svg><use href="#i-trash"/></svg> Vider la liste</button>
+        </div>
+        <div id="tools-list" class="section-gap"></div>
+
+        <div class="grid-options section-gap" id="tools-params"></div>
+
+        <div class="action-row section-gap">
+          <button class="btn btn-primary btn-lg" id="btn-run-tool"><svg><use href="#i-tools"/></svg> <span id="tool-run-label">Exécuter</span></button>
+        </div>
+        <div id="tools-status" class="section-gap"></div>
+        <div class="results section-gap" id="tools-results"></div>
+      </div>
+    </section>
+
+    <!-- ================= OCR ================= -->
+    <section class="tab" id="tab-ocr">
+      <h1 class="page-title">OCR — extraire le texte</h1>
+      <p class="page-lead">Transformez un PDF scanné ou une photo en texte modifiable : Word, TXT, ou PDF interrogeable avec couche de texte.</p>
+
+      <div class="card section-gap">
+        <div class="drop" id="ocr-drop">
+          <div class="icon"><svg width="22" height="22"><use href="#i-ocr"/></svg></div>
+          <strong>Déposez un PDF ou des images</strong>
+          <span>Reconnaissance du texte imprimé, en local sur le serveur</span>
+          <input type="file" id="ocr-input" accept=".pdf,image/*" multiple>
+        </div>
+        <div class="action-row">
+          <button class="btn" id="btn-pick-ocr"><svg><use href="#i-plus"/></svg> Choisir des fichiers</button>
+          <button class="btn btn-ghost" id="btn-clear-ocr" disabled><svg><use href="#i-trash"/></svg> Vider la liste</button>
+        </div>
+        <div id="ocr-list" class="section-gap"></div>
+      </div>
+
+      <div class="card">
+        <div class="grid-options">
+          <div class="field">
+            <label>Livrable</label>
+            <select id="ocr-output">
+              <option value="docx">Document Word (.docx)</option>
+              <option value="txt">Texte brut (.txt)</option>
+              <option value="searchable">PDF interrogeable</option>
+              <option value="both">Tout (Word + TXT + PDF)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Pages</label>
+            <input type="text" id="ocr-range" placeholder="Toutes — ex. 1-3,5">
+          </div>
+          <div class="field">
+            <label>Résolution d'analyse</label>
+            <select id="ocr-dpi">
+              <option value="150">150 DPI (rapide)</option>
+              <option value="200" selected>200 DPI (recommandé)</option>
+              <option value="300">300 DPI (précis)</option>
+            </select>
+          </div>
+        </div>
+        <div class="action-row section-gap">
+          <button class="btn btn-primary btn-lg" id="btn-ocr"><svg><use href="#i-ocr"/></svg> Lancer l'OCR</button>
+        </div>
+        <div id="ocr-status" class="section-gap"></div>
+        <div class="results section-gap" id="ocr-results"></div>
+      </div>
+    </section>
+
+    <p class="footer-note">ScanFlow · traitement 100 % local · fichiers supprimés après 6 h</p>
+  </main>
+</div>
+
+<!-- ============ Modale caméra ============ -->
+<div class="modal" id="camera-modal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>Prendre une photo</h3>
+      <button class="icon-btn" id="camera-close"><svg><use href="#i-x"/></svg></button>
+    </div>
+    <div class="video-wrap">
+      <video id="camera-video" playsinline autoplay muted></video>
+      <div class="video-guide"></div>
+    </div>
+    <div id="camera-message" class="section-gap"></div>
+    <div class="modal-actions">
+      <button class="btn" id="camera-switch"><svg><use href="#i-rot-right"/></svg> Changer de caméra</button>
+      <button class="btn btn-primary" id="camera-capture"><svg><use href="#i-camera"/></svg> Capturer la page</button>
+    </div>
+    <p class="hint" style="margin-top:10px;color:var(--ink-3);font-size:12px">Astuce : cadrez la feuille entière, évitez les ombres. Sur mobile, « Importer » ouvre directement l'appareil photo.</p>
+  </div>
+</div>
+
+<!-- ============ Modale aperçu ============ -->
+<div class="modal" id="preview-modal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="preview-title">Aperçu</h3>
+      <button class="icon-btn" id="preview-close"><svg><use href="#i-x"/></svg></button>
+    </div>
+    <img class="preview-img" id="preview-image" alt="Aperçu du document">
+  </div>
+</div>
+
+<!-- ============ Barre d'onglets mobile (façon application) ============ -->
+<nav class="tabbar" id="tabbar" aria-label="Navigation principale">
+  <button class="tabbar-btn active" data-tab="scan">
+    <svg><use href="#i-scan"/></svg><span>Scanner</span>
+  </button>
+  <button class="tabbar-btn" data-tab="convert">
+    <svg><use href="#i-convert"/></svg><span>Convertir</span>
+  </button>
+  <button class="tabbar-btn" data-tab="tools">
+    <svg><use href="#i-tools"/></svg><span>Outils</span>
+  </button>
+  <button class="tabbar-btn" data-tab="ocr">
+    <svg><use href="#i-ocr"/></svg><span>OCR</span>
+  </button>
+</nav>
+
+<!-- ============ Bannière d'installation ============ -->
+<div class="install-banner" id="install-banner" role="region" aria-label="Installer l'application">
+  <span class="ib-icon">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <rect width="64" height="64" rx="15" fill="url(#ibgrad)"/>
+      <defs><linearGradient id="ibgrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#3b5bff"/><stop offset="1" stop-color="#7c4dff"/>
+      </linearGradient></defs>
+      <g stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none">
+        <path d="M17 25v-5a3 3 0 0 1 3-3h5M39 17h5a3 3 0 0 1 3 3v5M47 39v5a3 3 0 0 1-3 3h-5M25 47h-5a3 3 0 0 1-3-3v-5"/>
+        <path d="M22 32h20"/>
+      </g>
+    </svg>
+  </span>
+  <span class="ib-text">
+    <b>Installer ScanFlow</b>
+    <small id="ib-sub">Plein écran, icône sur l'écran d'accueil</small>
+  </span>
+  <button class="ib-cta" id="ib-install">Installer</button>
+  <button class="ib-close" id="ib-close" aria-label="Masquer">
+    <svg><use href="#i-x"/></svg>
+  </button>
+</div>
+
+<!-- ============ Action flottante (modèle Android) ============ -->
+<button class="fab" id="fab" type="button">
+  <svg id="fab-icon"><use href="#i-scan"/></svg><span id="fab-label">Créer le PDF</span>
+</button>
+
+<!-- ============ Notifications ============ -->
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<!-- ============ Aide installation (iOS) ============ -->
+<div class="modal" id="install-modal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>Installer ScanFlow sur votre téléphone</h3>
+      <button class="icon-btn" id="install-close"><svg><use href="#i-x"/></svg></button>
+    </div>
+    <div id="install-help" class="install-help"></div>
+    <div class="modal-actions">
+      <button class="btn" id="install-copy"><svg><use href="#i-file"/></svg> Copier le lien</button>
+      <button class="btn" id="install-dismiss">Plus tard</button>
+    </div>
+  </div>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>

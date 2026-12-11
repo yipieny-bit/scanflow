@@ -1,0 +1,75 @@
+plugins { id 'com.android.application' }
+
+// Clé de signature stable : le même certificat doit signer chaque nouvelle version
+// pour que l'installation se fasse par simple mise à jour.
+def keystoreProps = new Properties()
+def keystoreFile = rootProject.file('keystore.properties')
+if (keystoreFile.exists()) {
+    keystoreFile.withInputStream { keystoreProps.load(it) }
+}
+
+android {
+    namespace 'app.scanflow.mobile'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "app.scanflow.mobile"
+        minSdk 24
+        targetSdk 34
+        versionCode 3
+        versionName "2.0"
+        // ML Kit + PDFBox dépassent la limite de 64 000 méthodes
+        multiDexEnabled true
+        // un APK plus léger : processeurs des téléphones (ARM) uniquement
+        ndk {
+            abiFilters 'armeabi-v7a', 'arm64-v8a'
+        }
+    }
+
+    signingConfigs {
+        release {
+            if (keystoreFile.exists()) {
+                storeFile rootProject.file(keystoreProps['storeFile'])
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+                // Tous les schémas activés : compatibilité maximale (Android 7 → 15)
+                enableV1Signing true
+                enableV2Signing true
+                enableV3Signing true
+                enableV4Signing true
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig keystoreFile.exists() ? signingConfigs.release : signingConfigs.debug
+        }
+        debug {
+            // APK de test : signé automatiquement, installable sans configuration
+            applicationIdSuffix ""
+            versionNameSuffix "-debug"
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    // FileProvider (partage du fichier photo avec l'appareil photo)
+    implementation 'androidx.core:core:1.12.0'
+    // Lecture / extraction de texte des PDF, hors-ligne
+    implementation 'com.tom-roush:pdfbox-android:2.0.27.0'
+    // OCR hors-ligne (reconnaissance de texte dans les photos et scans)
+    implementation 'com.google.mlkit:text-recognition:16.0.0'
+}

@@ -1,0 +1,26 @@
+{
+  "name": "ScanFlow — Scanner & convertir",
+  "short_name": "ScanFlow",
+  "description": "Numérisez vos documents en PDF depuis l'appareil photo, convertissez entre PDF, Word, PowerPoint, images et texte, et extrayez le texte par OCR.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "fullscreen", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#f4f6fb",
+  "theme_color": "#3b5bff",
+  "categories": ["productivity", "utilities", "business"],
+  "icons": [
+    { "src": "/static/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/static/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/static/icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/static/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Scanner un document", "short_name": "Scanner", "url": "/?tab=scan", "icons": [{ "src": "/static/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Convertir un fichier", "short_name": "Convertir", "url": "/?tab=convert", "icons": [{ "src": "/static/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "OCR / extraire le texte", "short_name": "OCR", "url": "/?tab=ocr", "icons": [{ "src": "/static/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
